@@ -30,8 +30,7 @@ public class VisitScheduler {
 		List<LocalDate> result = new ArrayList<>();
 		for (int daysScanned = 0; daysScanned < MAX_SEARCH_DAYS && result.size() < count; daysScanned++) {
 			final LocalDate candidate = from.plusDays(daysScanned);
-			boolean weekday = candidate.getDayOfWeek() != DayOfWeek.SATURDAY
-					&& candidate.getDayOfWeek() != DayOfWeek.SUNDAY;
+			boolean weekday = candidate.getDayOfWeek() != DayOfWeek.SATURDAY && candidate.getDayOfWeek() != DayOfWeek.SUNDAY;
 			long booked = existing.stream().filter(v -> candidate.equals(v.getDate())).count();
 			if (weekday && booked < MAX_VISITS_PER_DAY) {
 				result.add(candidate);
